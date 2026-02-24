@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clio Websites — Top Rated Canadian Web Design Agency</title>
+
+  <!-- Fonts: Sora + Instrument Serif + Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void:     '#0A0A14',
+            plasma:   '#7B61FF',
+            ghost:    '#F0EFF4',
+            graphite: '#18181B',
+          },
+          fontFamily: {
+            sora:  ['Sora', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono:  ['Fira Code', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-void text-ghost overflow-x-hidden">
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ===================== A. NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-3rem)] max-w-4xl transition-all duration-500">
+    <div class="navbar-inner flex items-center gap-6 px-6 py-3 rounded-full">
+      <!-- Logo -->
+      <a href="#" class="font-sora font-bold text-ghost text-sm tracking-tight whitespace-nowrap shrink-0">
+        Clio Websites
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6 ml-2">
+        <a href="#features"   class="nav-link font-sora text-sm font-medium text-ghost/70 hover:text-ghost transition-all">Work</a>
+        <a href="#protocol"   class="nav-link font-sora text-sm font-medium text-ghost/70 hover:text-ghost transition-all">Process</a>
+        <a href="#pricing"    class="nav-link font-sora text-sm font-medium text-ghost/70 hover:text-ghost transition-all">Pricing</a>
+        <a href="#philosophy" class="nav-link font-sora text-sm font-medium text-ghost/70 hover:text-ghost transition-all">About</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#pricing" class="cta-btn hidden md:block ml-auto font-sora text-sm font-semibold px-5 py-2.5 rounded-full bg-plasma text-ghost relative overflow-hidden shrink-0">
+        <span class="cta-slide"></span>
+        <span class="relative z-10">Book a Consultation</span>
+      </a>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden ml-auto flex flex-col gap-[5px] p-1 shrink-0" aria-label="Toggle menu">
+        <span class="ham-line w-5 h-[1.5px] bg-ghost block"></span>
+        <span class="ham-line w-5 h-[1.5px] bg-ghost block"></span>
+        <span class="ham-line w-5 h-[1.5px] bg-ghost block"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu hidden mt-2 px-6 py-6 rounded-[1.5rem]">
+      <div class="flex flex-col gap-5">
+        <a href="#features"   class="font-sora text-base font-medium text-ghost/70">Work</a>
+        <a href="#protocol"   class="font-sora text-base font-medium text-ghost/70">Process</a>
+        <a href="#pricing"    class="font-sora text-base font-medium text-ghost/70">Pricing</a>
+        <a href="#philosophy" class="font-sora text-base font-medium text-ghost/70">About</a>
+        <a href="#pricing" class="cta-btn font-sora text-sm font-semibold px-5 py-3 rounded-full bg-plasma text-ghost text-center relative overflow-hidden mt-2">
+          <span class="cta-slide"></span>
+          <span class="relative z-10">Book a Consultation</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== B. HERO ===================== -->
+  <section id="hero" class="relative h-[100dvh] flex items-end overflow-hidden">
+    <!-- Full-bleed background -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&q=80"
+           alt="Cosmic bioluminescent backdrop"
+           class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-void via-void/85 to-void/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-void/70 to-transparent"></div>
+      <!-- Plasma accent glow -->
+      <div class="absolute bottom-0 left-1/4 w-[600px] h-[400px] bg-plasma/10 rounded-full blur-[120px] pointer-events-none"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 px-8 md:px-16 pb-20 md:pb-28 max-w-5xl">
+      <!-- Eyebrow -->
+      <div class="mb-6" data-hero-animate>
+        <span class="font-mono text-plasma text-xs tracking-[0.35em] uppercase">Top Rated · Canada · Est. 2019</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="leading-none mb-8">
+        <span class="block font-sora font-bold text-ghost text-5xl sm:text-7xl lg:text-8xl xl:text-9xl tracking-tight" data-hero-animate>
+          Design beyond
+        </span>
+        <span class="block font-serif italic text-ghost hero-drama" data-hero-animate>
+          Ordinary.
+        </span>
+      </h1>
+
+      <!-- Sub-copy -->
+      <p class="font-sora text-ghost/55 text-base md:text-lg max-w-md leading-relaxed mb-10" data-hero-animate>
+        Canada's most precise web design agency. Sites that don't just look beautiful — they perform, convert, and endure.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap items-center gap-4" data-hero-animate>
+        <a href="#pricing" class="cta-btn font-sora font-semibold text-sm px-8 py-4 rounded-full bg-plasma text-ghost relative overflow-hidden">
+          <span class="cta-slide"></span>
+          <span class="relative z-10">Book a Consultation</span>
+        </a>
+        <a href="#features" class="font-sora font-medium text-sm text-ghost/50 hover:text-ghost transition-all flex items-center gap-2 group">
+          See our work
+          <svg class="group-hover:translate-x-1 transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 right-10 md:right-16 flex flex-col items-center gap-3" data-hero-animate>
+      <span class="font-mono text-ghost/25 text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+      <div class="scroll-bar w-px h-12 bg-gradient-to-b from-plasma/70 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ===================== C. FEATURES ===================== -->
+  <section id="features" class="relative py-24 md:py-36 px-6 md:px-12 lg:px-20 bg-void">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section header -->
+      <div class="mb-16 md:mb-24">
+        <span class="font-mono text-plasma text-xs tracking-[0.35em] uppercase mb-4 block feature-reveal">Our Approach</span>
+        <h2 class="font-sora font-bold text-ghost text-4xl md:text-6xl tracking-tight leading-tight max-w-2xl feature-reveal">
+          Three pillars of every<br>
+          <span class="font-serif italic font-normal">site we build.</span>
+        </h2>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1: Speed — Diagnostic Shuffler -->
+        <div class="feature-card p-8 rounded-[2rem] border border-ghost/8 bg-graphite/25 backdrop-blur-sm relative overflow-hidden feature-card-reveal">
+          <div class="card-glow absolute -top-16 -right-16 w-48 h-48 bg-plasma/8 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="mb-8">
+            <span class="font-mono text-plasma text-xs tracking-[0.25em] uppercase">01 — Speed</span>
+            <h3 class="font-sora font-bold text-ghost text-xl mt-3 mb-2">Speed Without Compromise</h3>
+            <p class="font-sora text-ghost/45 text-sm leading-relaxed">From concept to live — faster than industry standard, without sacrificing a single pixel.</p>
+          </div>
+
+          <!-- Shuffler UI -->
+          <div class="shuffler-wrap relative" style="height: 130px;">
+            <div class="shuffler-card pos-0 absolute inset-x-0 top-0 p-4 rounded-2xl border border-ghost/10 bg-void/90 flex items-center gap-3" id="sc-0">
+              <div class="w-2 h-2 rounded-full bg-plasma shrink-0"></div>
+              <span class="font-mono text-ghost text-sm">48hr Turnaround</span>
+              <span class="ml-auto font-mono text-plasma text-[10px] tracking-widest">READY</span>
+            </div>
+            <div class="shuffler-card pos-1 absolute inset-x-0 top-0 p-4 rounded-2xl border border-ghost/10 bg-void/70 flex items-center gap-3" id="sc-1">
+              <div class="w-2 h-2 rounded-full bg-plasma/50 shrink-0"></div>
+              <span class="font-mono text-ghost/65 text-sm">Live in 2 Weeks</span>
+              <span class="ml-auto font-mono text-ghost/25 text-[10px] tracking-widest">QUEUE</span>
+            </div>
+            <div class="shuffler-card pos-2 absolute inset-x-0 top-0 p-4 rounded-2xl border border-ghost/10 bg-void/50 flex items-center gap-3" id="sc-2">
+              <div class="w-2 h-2 rounded-full bg-plasma/25 shrink-0"></div>
+              <span class="font-mono text-ghost/40 text-sm">Zero Delays</span>
+              <span class="ml-auto font-mono text-ghost/15 text-[10px] tracking-widest">NEXT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Precision — Telemetry Typewriter -->
+        <div class="feature-card p-8 rounded-[2rem] border border-ghost/8 bg-graphite/25 backdrop-blur-sm relative overflow-hidden feature-card-reveal">
+          <div class="card-glow absolute -top-16 -right-16 w-48 h-48 bg-plasma/8 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="mb-8">
+            <span class="font-mono text-plasma text-xs tracking-[0.25em] uppercase">02 — Precision</span>
+            <h3 class="font-sora font-bold text-ghost text-xl mt-3 mb-2">Precision Engineering</h3>
+            <p class="font-sora text-ghost/45 text-sm leading-relaxed">Every pixel intentional. Every line of code optimized. Nothing arbitrary, nothing wasted.</p>
+          </div>
+
+          <!-- Typewriter UI -->
+          <div class="bg-void/80 rounded-2xl border border-ghost/10 p-4">
+            <div class="flex items-center gap-2 mb-3 pb-3 border-b border-ghost/8">
+              <div class="pulse-dot w-2 h-2 rounded-full bg-plasma shrink-0"></div>
+              <span class="font-mono text-plasma text-[10px] tracking-[0.3em] uppercase">Live Feed</span>
+            </div>
+            <div class="min-h-[88px]">
+              <span id="typewriter-text" class="typewriter-text font-mono text-ghost/75 text-xs leading-relaxed"></span><span class="typewriter-cursor font-mono text-plasma text-xs">▋</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Scale — Cursor Protocol Scheduler -->
+        <div class="feature-card p-8 rounded-[2rem] border border-ghost/8 bg-graphite/25 backdrop-blur-sm relative overflow-hidden feature-card-reveal">
+          <div class="card-glow absolute -top-16 -right-16 w-48 h-48 bg-plasma/8 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="mb-8">
+            <span class="font-mono text-plasma text-xs tracking-[0.25em] uppercase">03 — Scale</span>
+            <h3 class="font-sora font-bold text-ghost text-xl mt-3 mb-2">Scale On Demand</h3>
+            <p class="font-sora text-ghost/45 text-sm leading-relaxed">From single-page sites to enterprise platforms — our process grows with your ambition.</p>
+          </div>
+
+          <!-- Scheduler UI -->
+          <div class="scheduler-wrap bg-void/80 rounded-2xl border border-ghost/10 p-4 relative" id="scheduler-container">
+            <!-- Day labels -->
+            <div class="grid grid-cols-7 gap-1 mb-1">
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">S</div>
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">M</div>
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">T</div>
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">W</div>
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">T</div>
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">F</div>
+              <div class="font-mono text-ghost/25 text-[10px] text-center py-1">S</div>
+            </div>
+            <!-- Day cells -->
+            <div class="grid grid-cols-7 gap-1 mb-3" id="scheduler-grid">
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">1</div>
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">2</div>
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">3</div>
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">4</div>
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">5</div>
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">6</div>
+              <div class="scheduler-day font-mono text-ghost/30 text-[11px] text-center py-2 rounded-lg">7</div>
+            </div>
+            <button id="scheduler-save-btn" class="scheduler-save w-full py-2 rounded-xl font-mono text-[11px] text-ghost/30 border border-ghost/10 transition-all">
+              Schedule Sprint
+            </button>
+            <!-- Animated cursor -->
+            <div id="scheduler-cursor" class="absolute top-0 left-0 pointer-events-none opacity-0" style="z-index:10;">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M3 2L3 14L7 10L9.5 15.5L11.5 14.8L9 9.5L14 9.5Z" fill="#F0EFF4" stroke="#0A0A14" stroke-width="0.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cards grid -->
+    </div>
+  </section>
+
+  <!-- ===================== D. PHILOSOPHY ===================== -->
+  <section id="philosophy" class="relative py-28 md:py-44 overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0">
+      <img id="philosophy-bg"
+           src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80"
+           alt=""
+           class="w-full h-full object-cover opacity-[0.08] scale-110">
+      <div class="absolute inset-0 bg-graphite/95"></div>
+    </div>
+    <!-- Plasma glow -->
+    <div class="absolute top-1/2 -translate-y-1/2 left-0 w-[500px] h-[500px] bg-plasma/8 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="relative z-10 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <span class="font-mono text-plasma text-xs tracking-[0.35em] uppercase mb-10 block manifesto-eyebrow">Our Philosophy</span>
+
+      <p class="font-sora text-ghost/35 text-lg md:text-2xl leading-relaxed mb-10 max-w-3xl manifesto-line">
+        Most web agencies focus on: templates, theme shops, and cookie-cutter designs that look like everyone else.
+      </p>
+
+      <h2 class="font-sora font-bold text-ghost text-3xl md:text-5xl lg:text-[3.75rem] leading-tight tracking-tight max-w-4xl manifesto-line">
+        We focus on: <br>
+        <em class="font-serif not-italic italic text-plasma font-normal">precision</em>-crafted digital instruments<br>that convert visitors into clients.
+      </h2>
+    </div>
+  </section>
+
+  <!-- ===================== E. PROTOCOL ===================== -->
+  <section id="protocol" class="relative bg-void">
+    <!-- Section intro -->
+    <div class="py-24 md:py-32 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <span class="font-mono text-plasma text-xs tracking-[0.35em] uppercase mb-4 block">Our Process</span>
+      <h2 class="font-sora font-bold text-ghost text-4xl md:text-6xl tracking-tight leading-tight">
+        The Clio<br><span class="font-serif italic font-normal">Protocol.</span>
+      </h2>
+    </div>
+
+    <!-- Stacking cards -->
+    <div id="protocol-stack">
+
+      <!-- Card 1: Discovery -->
+      <div class="protocol-card sticky top-0 h-[100dvh] flex items-center justify-center px-6 md:px-12 lg:px-20 bg-void" id="proto-1" style="z-index:10;">
+        <div class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <div>
+            <span class="font-mono text-plasma text-xs tracking-widest mb-5 block">PHASE 01</span>
+            <h3 class="font-sora font-bold text-ghost text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6">Discovery</h3>
+            <p class="font-sora text-ghost/55 text-lg leading-relaxed max-w-md">
+              We audit your brand, competitors, and conversion goals to build a strategy that doesn't just look good — it wins.
+            </p>
+            <div class="mt-10 flex items-center gap-3">
+              <div class="w-2 h-2 rounded-full bg-plasma"></div>
+              <span class="font-mono text-ghost/35 text-xs tracking-widest">WEEK 1 OF 2</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-center">
+            <canvas id="proto-canvas-1" class="w-full max-w-[320px] rounded-2xl" width="320" height="320"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Design -->
+      <div class="protocol-card sticky top-0 h-[100dvh] flex items-center justify-center px-6 md:px-12 lg:px-20 bg-[#0E0E1C]" id="proto-2" style="z-index:20;">
+        <div class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <div>
+            <span class="font-mono text-plasma text-xs tracking-widest mb-5 block">PHASE 02</span>
+            <h3 class="font-sora font-bold text-ghost text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6">Design</h3>
+            <p class="font-sora text-ghost/55 text-lg leading-relaxed max-w-md">
+              Pixel-perfect visual systems, custom-built to match your brand's ambition. Not a template. Not a theme. Yours alone.
+            </p>
+            <div class="mt-10 flex items-center gap-3">
+              <div class="w-2 h-2 rounded-full bg-plasma"></div>
+              <span class="font-mono text-ghost/35 text-xs tracking-widest">WEEK 2 OF 2</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-center">
+            <div class="w-full max-w-[320px] rounded-2xl overflow-hidden">
+              <canvas id="proto-canvas-2" class="w-full block" width="320" height="320"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Launch -->
+      <div class="protocol-card sticky top-0 h-[100dvh] flex items-center justify-center px-6 md:px-12 lg:px-20 bg-[#100D1E]" id="proto-3" style="z-index:30;">
+        <div class="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <div>
+            <span class="font-mono text-plasma text-xs tracking-widest mb-5 block">PHASE 03</span>
+            <h3 class="font-sora font-bold text-ghost text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6">Launch</h3>
+            <p class="font-sora text-ghost/55 text-lg leading-relaxed max-w-md">
+              Fully optimized, performance-tested, and deployed for maximum impact. We don't hand off — we go live together.
+            </p>
+            <div class="mt-10 flex items-center gap-3">
+              <div class="w-2 h-2 rounded-full bg-green-400 status-dot-green"></div>
+              <span class="font-mono text-ghost/35 text-xs tracking-widest">LIVE — GO TIME</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-center">
+            <div class="w-full max-w-[360px]">
+              <svg id="proto-svg-3" viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+                <path id="ekg-path"
+                  d="M0 60 L40 60 L52 60 L60 15 L68 105 L76 35 L84 60 L120 60 L132 60 L140 15 L148 105 L156 35 L164 60 L200 60 L212 60 L220 15 L228 105 L236 35 L244 60 L290 60 L302 60 L310 15 L318 105 L326 35 L334 60 L360 60"
+                  stroke="#7B61FF"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /protocol-stack -->
+  </section>
+
+  <!-- ===================== F. PRICING ===================== -->
+  <section id="pricing" class="relative py-24 md:py-36 px-6 md:px-12 lg:px-20 bg-void">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-16 md:mb-24">
+        <span class="font-mono text-plasma text-xs tracking-[0.35em] uppercase mb-4 block pricing-reveal">Investment</span>
+        <h2 class="font-sora font-bold text-ghost text-4xl md:text-6xl tracking-tight leading-tight pricing-reveal">
+          Choose your<br><span class="font-serif italic font-normal">trajectory.</span>
+        </h2>
+      </div>
+
+      <!-- Pricing cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+        <!-- Essential -->
+        <div class="pricing-card p-8 rounded-[2rem] border border-ghost/10 bg-graphite/20 pricing-card-reveal">
+          <div class="mb-8">
+            <span class="font-mono text-ghost/35 text-xs tracking-widest uppercase">Essential</span>
+            <div class="mt-4">
+              <span class="font-sora font-bold text-ghost text-4xl">$2,400</span>
+              <span class="font-sora text-ghost/35 text-sm ml-2">CAD</span>
+            </div>
+            <p class="font-sora text-ghost/45 text-sm mt-2 leading-relaxed">For growing businesses ready to level up their online presence.</p>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              5-page custom website
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Mobile responsive design
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Basic SEO optimization
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              2-week delivery
+            </li>
+          </ul>
+          <a href="#" class="block w-full py-4 rounded-2xl font-sora font-semibold text-sm text-center border border-ghost/15 text-ghost/70 hover:border-plasma hover:text-ghost transition-all">
+            Book a Consultation
+          </a>
+        </div>
+
+        <!-- Performance (featured) -->
+        <div class="pricing-card pricing-featured p-8 rounded-[2rem] bg-plasma relative overflow-hidden md:-mt-4 pricing-card-reveal">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"></div>
+          <div class="absolute top-6 right-6">
+            <span class="font-mono text-void/50 text-[10px] tracking-widest uppercase bg-void/12 px-3 py-1.5 rounded-full">Most Popular</span>
+          </div>
+          <div class="mb-8">
+            <span class="font-mono text-void/55 text-xs tracking-widest uppercase">Performance</span>
+            <div class="mt-4">
+              <span class="font-sora font-bold text-void text-4xl">$5,800</span>
+              <span class="font-sora text-void/45 text-sm ml-2">CAD</span>
+            </div>
+            <p class="font-sora text-void/55 text-sm mt-2 leading-relaxed">Our most requested package for ambitious brands.</p>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 font-sora text-sm text-void/80">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#0A0A14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              10-page custom website
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-void/80">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#0A0A14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Cinematic animations
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-void/80">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#0A0A14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Full SEO + analytics suite
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-void/80">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#0A0A14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              CMS integration
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-void/80">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#0A0A14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              3-week delivery
+            </li>
+          </ul>
+          <a href="#" class="cta-btn block w-full py-4 rounded-2xl font-sora font-bold text-sm text-center bg-void text-ghost relative overflow-hidden">
+            <span class="cta-slide-dark"></span>
+            <span class="relative z-10">Book a Consultation</span>
+          </a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card p-8 rounded-[2rem] border border-ghost/10 bg-graphite/20 pricing-card-reveal">
+          <div class="mb-8">
+            <span class="font-mono text-ghost/35 text-xs tracking-widest uppercase">Enterprise</span>
+            <div class="mt-4">
+              <span class="font-sora font-bold text-ghost text-4xl">Custom</span>
+            </div>
+            <p class="font-sora text-ghost/45 text-sm mt-2 leading-relaxed">For established brands with complex needs and no ceiling on ambition.</p>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Unlimited pages
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Custom web application
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Dedicated project team
+            </li>
+            <li class="flex items-center gap-3 font-sora text-sm text-ghost/65">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0"><path d="M3 8L6.5 11.5L13 5" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Ongoing retainer available
+            </li>
+          </ul>
+          <a href="#" class="block w-full py-4 rounded-2xl font-sora font-semibold text-sm text-center border border-ghost/15 text-ghost/70 hover:border-plasma hover:text-ghost transition-all">
+            Get a Custom Quote
+          </a>
+        </div>
+
+      </div><!-- /pricing grid -->
+    </div>
+  </section>
+
+  <!-- ===================== G. FOOTER ===================== -->
+  <footer class="relative rounded-t-[4rem] overflow-hidden py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-graphite">
+    <!-- Subtle plasma glow -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-plasma/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto">
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+
+        <!-- Brand column -->
+        <div class="md:col-span-2">
+          <h3 class="font-sora font-bold text-ghost text-2xl mb-3">Clio Websites</h3>
+          <p class="font-sora text-ghost/35 text-sm leading-relaxed max-w-xs">Top rated Canadian web design agency. Building digital instruments since 2019.</p>
+
+          <!-- Status -->
+          <div class="flex items-center gap-3 mt-8">
+            <div class="status-dot w-2 h-2 rounded-full bg-green-400 shrink-0"></div>
+            <span class="font-mono text-ghost/30 text-xs tracking-[0.2em]">SYSTEM OPERATIONAL</span>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-sora font-semibold text-ghost/60 text-xs tracking-widest uppercase mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">Web Design</a></li>
+            <li><a href="#" class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">Web Development</a></li>
+            <li><a href="#" class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">Brand Identity</a></li>
+            <li><a href="#" class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">SEO Strategy</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="font-sora font-semibold text-ghost/60 text-xs tracking-widest uppercase mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#philosophy" class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">About</a></li>
+            <li><a href="#features"   class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">Work</a></li>
+            <li><a href="#pricing"    class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">Contact</a></li>
+            <li><a href="#"           class="font-sora text-ghost/35 text-sm hover:text-ghost/75 transition-all inline-block hover:-translate-y-px">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-ghost/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="font-mono text-ghost/18 text-xs">© 2026 Clio Websites Inc. — All rights reserved.</span>
+        <div class="flex items-center gap-6">
+          <a href="#" class="font-mono text-ghost/18 text-xs hover:text-ghost/45 transition-all">Privacy Policy</a>
+          <a href="#" class="font-mono text-ghost/18 text-xs hover:text-ghost/45 transition-all">Terms of Service</a>
+          <span class="font-mono text-ghost/18 text-xs">Made in Canada</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
